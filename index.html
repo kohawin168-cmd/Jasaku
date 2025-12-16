@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Cice Clone</title>
+  <style>
+    body {margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f4f4;}
+    .header {background:#6c3dd1;color:#fff;padding:15px;border-radius:0 0 20px 20px;}
+    .header h2 {margin:0;font-size:18px;}
+    .card {background:#6c3dd1;color:#fff;margin:15px;padding:15px;border-radius:15px;}
+    .row {display:flex;justify-content:space-between;margin-top:10px;}
+    .menu-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px;}
+    .menu {background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:12px;cursor:pointer;}
+    .menu img {width:40px;height:40px;}
+    .promo {background:#6c3dd1;color:#fff;margin:15px;padding:20px;border-radius:15px;text-align:center;}
+    .form-box {background:#fff;margin:15px;padding:15px;border-radius:12px;display:none;}
+    .form-box h3 {margin-top:0;}
+    .form-box input, .form-box select {width:100%;padding:8px;margin:6px 0;border-radius:8px;border:1px solid #ccc;}
+    .form-box button {width:100%;padding:10px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:16px;}
+    .bottom {position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;}
+  </style>
+</head>
+<body>  <div class="header">
+    <h2>Selamat Pagi, Yuliana</h2>
+    <small>VERIFIED</small>
+  </div>  <div class="card">
+    <div class="row">
+      <div>
+        <strong>Saldo Utama</strong><br>Rp 0
+      </div>
+      <div>
+        <strong>Saldo PayLater</strong><br>Rp 5.000.000
+      </div>
+    </div>
+  </div>  <div class="menu-grid">
+    <div class="menu" onclick="openForm('Pulsa')">Pulsa</div>
+    <div class="menu" onclick="openForm('Token PLN')">Token PLN</div>
+    <div class="menu" onclick="openForm('Tagihan')">Tagihan</div>
+    <div class="menu" onclick="openForm('Dana')">Dana</div>
+    <div class="menu" onclick="openForm('OVO')">OVO</div>
+    <div class="menu" onclick="openForm('Gopay')">Gopay</div>
+    <div class="menu" onclick="openForm('ShopeePay')">ShopeePay</div>
+    <div class="menu" onclick="openForm('LinkAja')">LinkAja</div>
+  </div>  <div class="promo">
+    <h2>SPECIAL PROMO</h2>
+    <p>Temukan harga terbaik hanya di sini</p>
+  </div>  <div class="form-box" id="orderForm">
+    <h3 id="formTitle">Order</h3>
+    <input type="text" id="nama" placeholder="Nama Anda" required />
+    <input type="text" id="tujuan" placeholder="No / ID Tujuan" required />
+    <input type="number" id="nominal" placeholder="Nominal" required />
+    <button onclick="sendWA()">Kirim Order via WhatsApp</button>
+  </div>  <div class="bottom">
+    <div>Home</div>
+    <div>Profil</div>
+  </div><script>
+  let layanan = '';
+  function openForm(jenis){
+    layanan = jenis;
+    document.getElementById('formTitle').innerText = 'Order ' + jenis;
+    document.getElementById('orderForm').style.display = 'block';
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  function sendWA(){
+    const nama = document.getElementById('nama').value;
+    const tujuan = document.getElementById('tujuan').value;
+    const nominal = document.getElementById('nominal').value;
+
+    const pesan = `Halo Admin,%0ASaya ingin order:%0A%0ALayanan: ${layanan}%0ANama: ${nama}%0ATujuan: ${tujuan}%0ANominal: ${nominal}`;
+    const wa = `https://wa.me/62895429518695?text=${pesan}`;
+    window.open(wa, '_blank');
+  }
+</script></body>
+</html>

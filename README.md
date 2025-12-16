@@ -1,2 +1,0 @@
-# Jasaku
-Platform Pelayanan Jasa
